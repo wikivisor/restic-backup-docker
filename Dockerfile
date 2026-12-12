@@ -2,7 +2,7 @@ FROM restic/restic:0.20.0
 
 LABEL org.opencontainers.image.source https://github.com/wikivisor/restic-backup-docker
 
-RUN apk upgrade --no-cache && apk add --no-cache fuse curl mysql-client
+RUN apk upgrade --no-cache && apk add --no-cache fuse curl mysql-client mariadb-connector-c
 
 RUN \
     mkdir -p /mnt/restic /var/spool/cron/crontabs /var/log; \
