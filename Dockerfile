@@ -6,9 +6,9 @@ LABEL org.opencontainers.image.source https://github.com/WikiTeq/restic-backup-d
 ADD https://downloads.rclone.org/rclone-current-linux-amd64.zip /
 RUN unzip rclone-current-linux-amd64.zip && mv rclone-*-linux-amd64/rclone /bin/rclone && chmod +x /bin/rclone
 
-FROM restic/restic:0.14.0
+FROM restic/restic:0.20.0
 
-RUN apk add --update --no-cache heirloom-mailx fuse curl mysql-client mariadb-connector-c-dev
+RUN apk upgrade --no-cache && apk add --no-cache heirloom-mailx fuse curl mysql-client mariadb-connector-c-dev
 
 COPY --from=rclone /bin/rclone /bin/rclone
 
