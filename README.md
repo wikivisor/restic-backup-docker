@@ -7,17 +7,14 @@ This container runs restic backups in regular intervals.
 * Support for different targets (tested with: Local, NFS, SFTP, AWS)
 * Support `restic mount` inside the container to browse the backup files
 
-**Container**: [lobaro/restic-backup-docker](https://hub.docker.com/r/lobaro/restic-backup-docker/)
+**Container**: [wikivisor/restic-backup-docker](https://hub.docker.com/r/wikivisor/restic-backup-docker/), tagged `<YYYYMMDD>-<sha7>` of the commit it was built from; there is no `latest` tag, so pin a tag.
 
-Stable
+To build and push the image of the checked-out commit (the build context is that commit's tree, not the working directory):
+```bash
+TAG=$(date -u +%Y%m%d)-$(git rev-parse HEAD | cut -c1-7)
+git archive HEAD | docker buildx build --platform linux/amd64 --pull --no-cache --tag wikivisor/restic-backup-docker:$TAG --push -
 ```
-docker pull lobaro/restic-backup-docker:1.2-0.9.4
-```
-
-Latest (experimental)
-```
-docker pull lobaro/restic-backup-docker:latest
-```
+`--no-cache` makes each build run `apk upgrade` afresh, so a new tag carries Alpine's fixes up to its build date.
 
 Unlike WikiTeq's `stream` image, this image has no rclone (no `rclone:` repositories) and no stream mode (`RESTIC_STREAM*` is ignored; the backup always reads `/data`).
 
@@ -37,7 +34,7 @@ Please don't hesitate to report any issue you find. **Thanks.**
 Clone this repository
 
 ```
-git clone https://github.com/Lobaro/restic-backup-docker.git
+git clone https://github.com/wikivisor/restic-backup-docker.git
 cd restic-backup-docker
 ```
 
@@ -192,7 +189,7 @@ version: '3'
 
 services:
   restic:
-    image: lobaro/restic-backup-docker:latest
+    image: wikivisor/restic-backup-docker:<tag>
     hostname: nas                                     # This will be visible in restic snapshot list
     restart: always
     privileged: true
@@ -213,7 +210,7 @@ services:
  
 # Versioning & Changelog
 
-Starting from v1.3.0 versioning follows [Semantic versioning](http://semver.org/)
+This fork's images are tagged as described at the top of this file. Upstream (lobaro) history: starting from v1.3.0 versioning follows [Semantic versioning](http://semver.org/)
 
 Build metadata is used to declare the Restic version.
 

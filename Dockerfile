@@ -1,6 +1,6 @@
 FROM restic/restic:0.20.0
 
-LABEL org.opencontainers.image.source https://github.com/WikiTeq/restic-backup-docker
+LABEL org.opencontainers.image.source https://github.com/wikivisor/restic-backup-docker
 
 RUN apk upgrade --no-cache && apk add --no-cache heirloom-mailx fuse curl mysql-client
 
