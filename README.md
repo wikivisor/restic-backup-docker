@@ -16,7 +16,7 @@ git archive HEAD | docker buildx build --platform linux/amd64 --pull --no-cache 
 ```
 `--no-cache` makes each build run `apk upgrade` afresh, so a new tag carries Alpine's fixes up to its build date.
 
-Unlike WikiTeq's `stream` image, this image has no rclone (no `rclone:` repositories) and no stream mode (`RESTIC_STREAM*` is ignored; the backup always reads `/data`).
+Unlike WikiTeq's `stream` image, this image has no rclone (no `rclone:` repositories), no stream mode (`RESTIC_STREAM*` is ignored; the backup always reads `/data`) and no mail notifications (`MAILX_ARGS` is ignored).
 
 ## Hooks
 
@@ -68,7 +68,7 @@ docker logs
 ```
 Shows `/var/log/cron.log`
 
-Additionally you can see the the full log, including restic output, of the last execution in `/var/log/backup-last.log`. When the backup fails the log is copied to `/var/log/restic-error-last.log`. If configured, you can find the full output of the mail notification in `/var/log/mail-last.log`.
+Additionally you can see the the full log, including restic output, of the last execution in `/var/log/backup-last.log`. When the backup fails the log is copied to `/var/log/restic-error-last.log`.
 
 # Use the running container
 
@@ -128,7 +128,6 @@ The container is setup by setting [environment variables](https://docs.docker.co
 * `AWS_ACCESS_KEY_ID` - Optional. When using restic with AWS S3 storage.
 * `AWS_SECRET_ACCESS_KEY` - Optional. When using restic with AWS S3 storage.
 * `TEAMS_WEBHOOK_URL` - Optional. If specified, the content of `/var/log/backup-last.log` and `/var/log/check-last.log` is sent to your Microsoft Teams channel after each backup and data integrity check.
-* `MAILX_ARGS` - Optional. If specified, the content of `/var/log/backup-last.log` and `/var/log/check-last.log` is sent via mail after each backup and data integrity check using an *external SMTP*. To have maximum flexibility, you have to specify the mail/smtp parameters by your own. Have a look at the [mailx manpage](https://linux.die.net/man/1/mailx) for further information. Example value: `-e "MAILX_ARGS=-r 'from@example.de' -s 'Result of the last restic run' -S smtp='smtp.example.com:587' -S smtp-use-starttls -S smtp-auth=login -S smtp-auth-user='username' -S smtp-auth-password='password' 'to@example.com'"`.
 * `OS_AUTH_URL` - Optional. When using restic with OpenStack Swift container.
 * `OS_PROJECT_ID` - Optional. When using restic with OpenStack Swift container.
 * `OS_PROJECT_NAME` - Optional. When using restic with OpenStack Swift container.

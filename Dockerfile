@@ -2,7 +2,7 @@ FROM restic/restic:0.20.0
 
 LABEL org.opencontainers.image.source https://github.com/wikivisor/restic-backup-docker
 
-RUN apk upgrade --no-cache && apk add --no-cache heirloom-mailx fuse curl mysql-client
+RUN apk upgrade --no-cache && apk add --no-cache fuse curl mysql-client
 
 RUN \
     mkdir -p /mnt/restic /var/spool/cron/crontabs /var/log; \
@@ -18,7 +18,6 @@ ENV RESTIC_INIT_ARGS=""
 ENV RESTIC_FORGET_ARGS=""
 ENV RESTIC_JOB_ARGS=""
 ENV RESTIC_DATA_SUBSET=""
-ENV MAILX_ARGS=""
 ENV OS_AUTH_URL=""
 ENV OS_PROJECT_ID=""
 ENV OS_PROJECT_NAME=""
