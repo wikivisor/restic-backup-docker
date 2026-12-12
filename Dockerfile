@@ -1,16 +1,8 @@
-FROM alpine:latest as rclone
+FROM restic/restic:0.20.0
 
 LABEL org.opencontainers.image.source https://github.com/WikiTeq/restic-backup-docker
 
-# Get rclone executable
-ADD https://downloads.rclone.org/rclone-current-linux-amd64.zip /
-RUN unzip rclone-current-linux-amd64.zip && mv rclone-*-linux-amd64/rclone /bin/rclone && chmod +x /bin/rclone
-
-FROM restic/restic:0.20.0
-
-RUN apk upgrade --no-cache && apk add --no-cache heirloom-mailx fuse curl mysql-client mariadb-connector-c-dev
-
-COPY --from=rclone /bin/rclone /bin/rclone
+RUN apk upgrade --no-cache && apk add --no-cache heirloom-mailx fuse curl mysql-client
 
 RUN \
     mkdir -p /mnt/restic /var/spool/cron/crontabs /var/log; \

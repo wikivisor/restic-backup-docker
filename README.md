@@ -19,6 +19,8 @@ Latest (experimental)
 docker pull lobaro/restic-backup-docker:latest
 ```
 
+Unlike WikiTeq's `stream` image, this image has no rclone (no `rclone:` repositories) and no stream mode (`RESTIC_STREAM*` is ignored; the backup always reads `/data`).
+
 ## Hooks
 
 If you need to execute a script before or after each backup or check, 
@@ -180,14 +182,6 @@ Now you can simply specify the restic repository to be an [Swift repository](htt
 -e "OS_INTERFACE=public"
 -e "OS_IDENTITY_API_VERSION=3"
 ```
-
-## Backup via rclone
-
-To use rclone as a backend for restic, simply add the rclone config file as a volume with `-v /absolute/path/to/rclone.conf:/root/.config/rclone/rclone.conf`.
-
-Note that for some backends (Among them Google Drive and Microsoft OneDrive), rclone writes data back to the `rclone.conf` file. In this case it needs to be writable by Docker.
-
-If the the container fails to write the new `rclone.conf` file with the error message `Failed to save config after 10 tries: Failed to move previous config to backup location`, add the entire `rclone` directory as volume: `-v /absolute/path/to/rclone-dir:/root/.config/rclone`.
 
 ## Example docker-compose
 
